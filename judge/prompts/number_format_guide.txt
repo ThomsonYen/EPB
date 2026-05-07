@@ -1,0 +1,219 @@
+HOW TO READ EXTRACTED EXCEL NUMBERS
+====================================
+
+This guide explains the number-and-format syntax you will see inside the
+enhanced CSV files. Each non-empty cell is rendered as a pipe-delimited
+string of parts:
+
+    [<CellRef>]<value-with-format>|FORMULA:<formula>|FORMAT:<style>
+
+This document covers ONLY the first segment - the value and its embedded
+number-format hint. Formula and style segments are described separately.
+
+
+1. ANATOMY OF THE VALUE SEGMENT
+-------------------------------
+
+The value segment has one of two shapes:
+
+    <raw_value>
+    <raw_value> [<TAG>:<format_pattern>]
+
+Where:
+
+  raw_value        The cell's underlying numeric value, written as a plain
+                   signed decimal. Floats are rounded to 6 places by
+                   default (8 places for percentages). Negative numbers
+                   ALWAYS appear with a leading minus sign. They are NEVER
+                   shown wrapped in parentheses, even when the cell's
+                   display format would render them that way in Excel.
+
+  TAG              One of:
+                       FORMAT       - cell is positive (or zero with no
+                                      dedicated zero-format)
+                       NEG FORMAT   - cell value is negative AND a
+                                      negative sub-format exists
+                       ZERO FORMAT  - cell value is zero AND a zero
+                                      sub-format exists
+
+  format_pattern   The Excel number-format string that WOULD have been
+                   used to render this value in the spreadsheet. It is
+                   passed through verbatim, including any backslash
+                   escapes that appear in Excel's format syntax (e.g.
+                   `\(`, `\)`, `\-`, `\$`, `\x`). These backslashes are
+                   Excel escapes, not regex.
+
+
+2. WHEN IS THE [TAG:...] SUFFIX SHOWN?
+--------------------------------------
+
+A format suffix is appended ONLY if the active format segment contains at
+least one of these literal characters:
+
+    $     %     #,##0
+
+If the active segment is `General`, `0`, `0.00`, `0.000`, `0.0000`,
+`0.000000`, `\-`, or any other pattern lacking those markers, NO suffix
+is emitted - you will see only the bare `<raw_value>`.
+
+Practical consequence: the absence of a `[FORMAT:...]` tag does NOT mean
+the cell is unformatted. It means the format does not contain a currency,
+percent, or thousands-separator marker. You must still read the raw
+value at face value.
+
+
+3. MULTI-SEGMENT FORMATS (positive ; negative ; zero)
+-----------------------------------------------------
+
+Excel format strings can carry up to three semicolon-separated segments:
+
+    <positive_format> ; <negative_format> ; <zero_format>
+
+The extractor selects the segment that matches the value's sign, then
+applies the suffix-emission rule from section 2 to that segment alone.
+
+Examples of selection:
+
+    Format:  \$#,##0;"($"#,##0\);\-
+                |          |       |
+                positive   negative zero
+
+    raw =  40000000   -> positive segment `\$#,##0` contains `$` and
+                         `#,##0` -> suffix shown:
+                             40000000 [FORMAT:\$#,##0]
+
+    raw = -179166.67  -> negative segment `"($"#,##0\)` contains `$` and
+                         `#,##0` -> suffix shown:
+                             -179166.666667 [NEG FORMAT:"($"#,##0\)]
+
+    raw =  0          -> zero segment `\-` contains none of $, %, #,##0
+                         -> NO suffix:
+                             0
+
+
+4. THE PARENTHESIS CONVENTION FOR NEGATIVES
+-------------------------------------------
+
+In financial spreadsheets, negative numbers are commonly displayed as
+parenthesized positives, e.g. `(179,167)` or `($179,167)`. The extractor
+does NOT pre-render this. Instead it emits:
+
+    <signed-decimal> [NEG FORMAT:<pattern-with-literal-parens>]
+
+You must mentally fuse the two. To check whether a cell would APPEAR in
+parens to a human reader of the spreadsheet:
+
+  - Look for the `NEG FORMAT:` tag (only present when the value is
+    negative and a negative segment exists).
+  - Inspect the pattern. Literal parens appear as `\(` and `\)`.
+  - If both `\(` and `\)` are present in the negative segment, the cell
+    displays in parens form in the rendered spreadsheet.
+
+Worked example:
+
+    Extracted:   -179166.666667 [NEG FORMAT:"($"#,##0\)]
+    Reading:     value is -179,166.67; the negative format begins with
+                 a literal `($` and ends with `\)`, so a human looking at
+                 this cell in Excel sees `($179,167)`.
+
+If the negative segment contains parens but lacks $, %, or #,##0 (for
+example `0.00;(0.00);-`), the suffix will NOT be emitted at all - you
+will only see the signed decimal `-179166.67`. In that case, you cannot
+tell from the extraction alone whether the cell is rendered in parens.
+Treat the value at numeric face value and do not penalise for absent
+parens.
+
+
+5. COMMON FORMAT TOKENS YOU WILL ENCOUNTER
+------------------------------------------
+
+  General                Default. No suffix emitted.
+  0                      Integer, no thousands separator. No suffix.
+  0.00                   Two decimal places. No suffix.
+  0.000000               Six decimal places. No suffix.
+  #,##0                  Integer with thousands separators. Suffix shown.
+  #,##0.00               Two decimals with thousands separators. Shown.
+  0.0%  /  0.00%         Percentage. Shown. The raw_value is the FRACTION
+                         (e.g. 0.03375 means 3.375%). Multiply by 100
+                         when comparing against a percentage written by
+                         a human.
+  "$"#,##0.00            Currency. Shown.
+  \$#,##0                Currency, dollar sign escaped. Shown.
+  #,##0;(#,##0);-        Three-segment: plain neg-in-parens, dash for
+                         zero. Shown for non-zero values.
+  \$#,##0;"($"#,##0\);\- Three-segment currency with parens for
+                         negatives, dash for zero.
+
+
+6. ROUNDING NOTES
+-----------------
+
+  - Non-percent floats are rounded to 6 decimal places before printing.
+  - Percent floats (format contains `%`) are rounded to 8 decimal places
+    before printing, because the raw fraction needs more precision to
+    survive a 100x scaling.
+  - Integers are not rounded.
+  - The format suffix shows the FORMAT, not the rounded display. So a
+    value like `0.09797363748459666` with format `0.00%` will appear as
+    `0.09797364 [FORMAT:0.00%]` even though Excel would render it as
+    `9.80%`.
+
+When comparing the extracted value to a number quoted in the task PDF or
+rubric, work from the raw_value, not from a re-formatted reconstruction.
+Only fall back to format-aware reasoning when the rubric explicitly
+checks display formatting (e.g. "must be shown as a percentage", "must
+be rendered in parens").
+
+
+7. QUICK DECISION RULES FOR THE JUDGE
+-------------------------------------
+
+  Q: Is this number negative?
+  A: Look at the leading character of the raw_value. A `-` means
+     negative. Parentheses in the format pattern are not evidence of
+     a negative value by themselves.
+
+  Q: Does this cell display as currency / percentage / parens-negative?
+  A: Look at the suffix:
+        FORMAT contains `$`              -> currency
+        FORMAT contains `%`              -> percentage
+        NEG FORMAT contains `\(` and `\)` -> negatives shown in parens
+
+  Q: Two cells have the same raw_value but different format suffixes -
+     are they "equal"?
+  A: For accuracy/numeric checks, yes - the underlying value is the
+     same. For formatting checks, no - the displayed appearance differs.
+     Decide based on which rubric category you are scoring.
+
+  Q: A cell shows `-179166.666667 [NEG FORMAT:"($"#,##0\)]` and the
+     rubric expects `($179,167)`. Is this correct?
+  A: Yes. The raw value rounds to -179,167; the negative format wraps
+     it in `($...)`. The rendered display matches the expected string.
+
+  Q: A cell shows just `0` with no suffix - was the format stripped?
+  A: Possibly. The zero segment may exist but lack $, %, or #,##0. Do
+     not infer formatting from the bare `0`. Trust other evidence in
+     the FORMAT segment of the cell (font color, fill, borders) if you
+     need to judge formatting on a zero cell.
+
+
+8. A FULL EXAMPLE
+-----------------
+
+Cell rendering:
+
+    [E54]-179166.666667 [NEG FORMAT:"($"#,##0\)]|FORMULA:=E51-E52-E53|FORMAT:font:Arial;size:9.0;bold;textcolor:black (000000);halign:right
+
+Read it as:
+
+    Position:        E54
+    Underlying value: -179166.666667 (i.e. about -179,167)
+    Display format:  the negative segment is `"($"#,##0\)`, meaning the
+                     spreadsheet renders this cell as `($179,167)` -
+                     dollar-sign, no minus, value wrapped in parens.
+    Formula:         =E51-E52-E53
+    Style:           Arial 9pt, bold, black text, right-aligned.
+
+When asked "what value does E54 contain?" the answer is -179,166.67.
+When asked "how does E54 appear to a user opening the workbook?" the
+answer is ($179,167).
