@@ -1,0 +1,23 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "EASY",
+  "main_task_type": {
+    "primary": "Business and Data Analytics",
+    "weights": {
+      "Business and Data Analytics": 0.8,
+      "3-Statements Models": 0.1,
+      "Debt & Equity Models": 0.1
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Charts & Dashboards",
+    "weights": {
+      "Charts & Dashboards": 0.6857142857142858,
+      "Non-Financial or Non-FP&A Models": 0.11428571428571431,
+      "Integrated Three-statement Model": 0.1,
+      "Debt Schedule / Waterfall Modeling": 0.1
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

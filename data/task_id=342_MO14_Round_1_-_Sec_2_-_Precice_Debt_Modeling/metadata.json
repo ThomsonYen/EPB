@@ -1,0 +1,18 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM",
+  "main_task_type": {
+    "primary": "Debt & Equity Models",
+    "weights": {
+      "Debt & Equity Models": 1.0
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Loan Amortization Schedules",
+    "weights": {
+      "Loan Amortization Schedules": 1.0
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

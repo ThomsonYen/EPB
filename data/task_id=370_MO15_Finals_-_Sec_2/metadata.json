@@ -1,0 +1,16 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": null,
+  "main_task_type": {
+    "primary": null,
+    "weights": {}
+  },
+  "subtask_task_type": {
+    "primary": null,
+    "weights": {}
+  },
+  "deprecated": true,
+  "deprecated_reasons": [
+    "Requires previous case context. Does not serve as a useful case on its own."
+  ]
+}

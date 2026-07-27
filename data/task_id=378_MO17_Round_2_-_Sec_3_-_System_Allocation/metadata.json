@@ -1,0 +1,20 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "EASY",
+  "main_task_type": {
+    "primary": "Business and Data Analytics",
+    "weights": {
+      "Business and Data Analytics": 0.6,
+      "FP&A Models": 0.4
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Non-Financial or Non-FP&A Models",
+    "weights": {
+      "Non-Financial or Non-FP&A Models": 0.6,
+      "Scenario / Sensitivity Analysis": 0.4
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

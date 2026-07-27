@@ -1,0 +1,24 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM",
+  "main_task_type": {
+    "primary": "Deal / Transaction Models",
+    "weights": {
+      "Deal / Transaction Models": 0.45,
+      "3-Statements Models": 0.4,
+      "Debt & Equity Models": 0.1,
+      "FP&A Models": 0.05
+    }
+  },
+  "subtask_task_type": {
+    "primary": "LBO (Leveraged Buyout)",
+    "weights": {
+      "LBO (Leveraged Buyout)": 0.45,
+      "Integrated Three-statement Model": 0.4,
+      "Debt Schedule / Waterfall Modeling": 0.1,
+      "Scenario / Sensitivity Analysis": 0.05
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

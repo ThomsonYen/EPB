@@ -3,10 +3,10 @@
 End-to-end pipeline for running AI agents on Excel modeling tasks and grading
 the resulting workbooks. Two stages, two folders:
 
-| Stage | Folder | Role |
-|---|---|---|
-| **1. Run** | [gui-agents-master/](gui-agents-master/) | Drives Claude.ai / ChatGPT through their browser GUIs to attempt tasks and uploads each run automatically. |
-| **2. Grade** | [judge/](judge/) | LLM-based grader that scores an attempt against a golden solution under a rubric. |
+| Stage        | Folder                                   | Role                                                                                                       |
+| ------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **1. Run**   | [gui-agents-master/](gui-agents-master/) | Drives Claude.ai / ChatGPT through their browser GUIs to attempt tasks and uploads each run automatically. |
+| **2. Grade** | [judge/](judge/)                         | LLM-based grader that scores an attempt against a golden solution under a rubric.                          |
 
 This README walks through the minimum end-to-end flow: configure gui-agents to
 auto-upload runs, execute one or more tasks, then grade the resulting attempts
@@ -137,12 +137,11 @@ tool-calling judge. Output (logs, per-category transcripts, parsed
 `judgement.json` and final `score.json`) lands in
 `<task_folder>/judge_results/`.
 
----
-
 ## Layout
 
 ```
 _EnterpriseBenchNeurips/
+├── data/                 # Task set (61 ModelOff tasks) as files: starting_files, solution_files, metadata.json
 ├── gui-agents-master/    # Stage 1: run AI agents through browser GUIs, auto-upload attempts
 ├── judge/                # Stage 2: score attempts vs. golden solutions
 ├── cli-agents-master/    # Alternate runner: CLI-based agents (not used in the GUI flow above)
@@ -152,3 +151,57 @@ _EnterpriseBenchNeurips/
 `cli-agents-master/` and `excel-agents-master/` are independent runners that
 plug into the same judge with the same task-folder convention; their READMEs
 cover their own setup.
+
+---
+
+## Task data (`data/`)
+
+[data/](data/) holds the ModelOff-sourced task set exported from the benchmark
+database — **all 61 tasks, deprecated ones included** — as plain files ~44 MB.
+
+One folder per task, named `task_id=<db_id>_<task_name>`:
+
+```
+data/
+└── task_id=358_MO14_Round_2_-_Sec_3_-_Stepping_Up/
+    ├── starting_files/     # what the agent is given: workbook(s) + the PDF brief
+    ├── solution_files/     # golden solution workbook(s); absent when none exists
+    └── metadata.json
+```
+
+### metadata.json
+
+Six fields, one file per task:
+
+```json
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM",
+  "main_task_type": {
+    "primary": "3-Statements Models",
+    "weights": { "3-Statements Models": 0.7, "FP&A Models": 0.15, "Debt & Equity Models": 0.15 }
+  },
+  "subtask_task_type": {
+    "primary": "Integrated Three-statement Model",
+    "weights": { "Integrated Three-statement Model": 0.467, "Working Capital Modeling": 0.233, "...": 0.15 }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}
+```
+
+| Field                | Notes                                                                                                                                                                                                           |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `task_source`        | `"modeloff"` for every task in this export.                                                                                                                                                                     |
+| `difficulty type`    | Human difficulty label. Seven levels are in use, not three: `VERY-EASY` (1), `EASY` (6), `MEDIUM` (25), `MEDIUM-HARD` (4), `HARD` (2), `VERY-HARD` (1), and `null` (22).                                        |
+| `main_task_type`     | Parent financial-model category. `weights` is a soft assignment summing to 1 across categories (a task can be part valuation, part debt schedule); `primary` is the argmax. Zero-weight categories are dropped. |
+| `subtask_task_type`  | Same shape, one level down the taxonomy (e.g. `DCF (Discounted Cash Flow)`, `Debt Schedule / Waterfall Modeling`).                                                                                              |
+| `deprecated`         | 23 of 61 tasks are deprecated — kept here deliberately, excluded from headline benchmark.                                                                                                                       |
+| `deprecated_reasons` | List, empty when active: `Non-financial case` (11), `Non-Excel case` (10), `Requires previous case context...` (1), `No Solution` (1).                                                                          |
+
+Note the folder layout here is the *export* layout, not the layout
+[§ 2b](#2b-stage-a-task-folder) expects. To grade one of these, copy the agent's
+attempt in as `ai_attempt.xlsx`, move `solution_files/<golden>.xlsx` to
+`solution/`, and rename the brief PDF to `context.pdf`.
+
+---

@@ -1,0 +1,23 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM",
+  "main_task_type": {
+    "primary": "Wealth Management",
+    "weights": {
+      "Wealth Management": 0.5,
+      "Business and Data Analytics": 0.4,
+      "FP&A Models": 0.1
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Non-Financial or Non-FP&A Models",
+    "weights": {
+      "Non-Financial or Non-FP&A Models": 0.4,
+      "Rent vs. Buy Analysis": 0.25,
+      "Retirement / Savings Calculators": 0.25,
+      "Scenario / Sensitivity Analysis": 0.1
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

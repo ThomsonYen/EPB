@@ -1,0 +1,21 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "EASY",
+  "main_task_type": {
+    "primary": "FP&A Models",
+    "weights": {
+      "FP&A Models": 0.6,
+      "Wealth Management": 0.4
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Scenario / Sensitivity Analysis",
+    "weights": {
+      "Scenario / Sensitivity Analysis": 0.6,
+      "Rent vs. Buy Analysis": 0.2,
+      "Retirement / Savings Calculators": 0.2
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

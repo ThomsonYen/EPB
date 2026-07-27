@@ -1,0 +1,22 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM",
+  "main_task_type": {
+    "primary": "Deal / Transaction Models",
+    "weights": {
+      "Deal / Transaction Models": 0.4,
+      "3-Statements Models": 0.3,
+      "Debt & Equity Models": 0.3
+    }
+  },
+  "subtask_task_type": {
+    "primary": "LBO (Leveraged Buyout)",
+    "weights": {
+      "LBO (Leveraged Buyout)": 0.4,
+      "Integrated Three-statement Model": 0.3,
+      "Debt Schedule / Waterfall Modeling": 0.3
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

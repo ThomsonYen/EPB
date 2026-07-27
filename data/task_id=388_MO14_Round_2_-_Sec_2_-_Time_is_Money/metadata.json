@@ -1,0 +1,20 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM",
+  "main_task_type": {
+    "primary": "Valuation Models",
+    "weights": {
+      "Valuation Models": 0.55,
+      "3-Statements Models": 0.45
+    }
+  },
+  "subtask_task_type": {
+    "primary": "DCF (Discounted Cash Flow)",
+    "weights": {
+      "DCF (Discounted Cash Flow)": 0.55,
+      "Integrated Three-statement Model": 0.45
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

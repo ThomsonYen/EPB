@@ -1,0 +1,21 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM-HARD",
+  "main_task_type": {
+    "primary": "Debt & Equity Models",
+    "weights": {
+      "Debt & Equity Models": 0.7,
+      "FP&A Models": 0.3
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Debt Schedule / Waterfall Modeling",
+    "weights": {
+      "Debt Schedule / Waterfall Modeling": 0.4,
+      "Loan Amortization Schedules": 0.3,
+      "Scenario / Sensitivity Analysis": 0.3
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

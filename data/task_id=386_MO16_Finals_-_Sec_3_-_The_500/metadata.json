@@ -1,0 +1,26 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "VERY-EASY",
+  "main_task_type": {
+    "primary": "Business and Data Analytics",
+    "weights": {
+      "Business and Data Analytics": 0.6,
+      "3-Statements Models": 0.3,
+      "Valuation Models": 0.1
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Charts & Dashboards",
+    "weights": {
+      "Charts & Dashboards": 0.6,
+      "Ratio Analysis": 0.3,
+      "DCF (Discounted Cash Flow)": 0.02,
+      "Sum-of-the-Parts Valuation": 0.02,
+      "Comparables (Trading Comps)": 0.02,
+      "NAV (Net Asset Value) Modeling": 0.02,
+      "Precedent transactions analysis": 0.02
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

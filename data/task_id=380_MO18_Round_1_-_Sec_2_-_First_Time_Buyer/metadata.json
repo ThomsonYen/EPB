@@ -1,0 +1,23 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "EASY",
+  "main_task_type": {
+    "primary": "Debt & Equity Models",
+    "weights": {
+      "Debt & Equity Models": 0.6,
+      "FP&A Models": 0.2,
+      "Wealth Management": 0.2
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Loan Amortization Schedules",
+    "weights": {
+      "Loan Amortization Schedules": 0.6,
+      "Scenario / Sensitivity Analysis": 0.2,
+      "Rent vs. Buy Analysis": 0.1,
+      "Retirement / Savings Calculators": 0.1
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

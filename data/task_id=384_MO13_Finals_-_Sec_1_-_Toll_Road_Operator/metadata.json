@@ -1,0 +1,23 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM-HARD",
+  "main_task_type": {
+    "primary": "3-Statements Models",
+    "weights": {
+      "3-Statements Models": 0.5,
+      "Valuation Models": 0.4,
+      "Debt & Equity Models": 0.1
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Integrated Three-statement Model",
+    "weights": {
+      "Integrated Three-statement Model": 0.4375,
+      "DCF (Discounted Cash Flow)": 0.4,
+      "Debt Schedule / Waterfall Modeling": 0.1,
+      "Working Capital Modeling": 0.06250000000000001
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

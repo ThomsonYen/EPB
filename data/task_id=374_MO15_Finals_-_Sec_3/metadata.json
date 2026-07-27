@@ -1,0 +1,20 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM",
+  "main_task_type": {
+    "primary": "Debt & Equity Models",
+    "weights": {
+      "Debt & Equity Models": 0.75,
+      "Valuation Models": 0.25
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Debt Schedule / Waterfall Modeling",
+    "weights": {
+      "Debt Schedule / Waterfall Modeling": 0.75,
+      "NAV (Net Asset Value) Modeling": 0.25
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

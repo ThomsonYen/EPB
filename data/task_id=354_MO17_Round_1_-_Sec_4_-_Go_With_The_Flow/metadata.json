@@ -1,0 +1,21 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM",
+  "main_task_type": {
+    "primary": "FP&A Models",
+    "weights": {
+      "FP&A Models": 0.8,
+      "Business and Data Analytics": 0.2
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Budget vs. Actuals Variance Analysis",
+    "weights": {
+      "Scenario / Sensitivity Analysis": 0.4,
+      "Budget vs. Actuals Variance Analysis": 0.4,
+      "Non-Financial or Non-FP&A Models": 0.2
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

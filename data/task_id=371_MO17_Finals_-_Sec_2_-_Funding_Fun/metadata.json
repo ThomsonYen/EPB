@@ -1,0 +1,16 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "VERY-HARD",
+  "main_task_type": {
+    "primary": null,
+    "weights": {}
+  },
+  "subtask_task_type": {
+    "primary": null,
+    "weights": {}
+  },
+  "deprecated": true,
+  "deprecated_reasons": [
+    "No Solution"
+  ]
+}

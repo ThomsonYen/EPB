@@ -1,0 +1,20 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "EASY",
+  "main_task_type": {
+    "primary": "Deal / Transaction Models",
+    "weights": {
+      "Deal / Transaction Models": 0.6,
+      "3-Statements Models": 0.4
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Merger Model",
+    "weights": {
+      "Merger Model": 0.6,
+      "Integrated Three-statement Model": 0.4
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

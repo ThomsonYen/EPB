@@ -1,0 +1,22 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "HARD",
+  "main_task_type": {
+    "primary": "Valuation Models",
+    "weights": {
+      "Valuation Models": 0.6,
+      "Business and Data Analytics": 0.3,
+      "FP&A Models": 0.1
+    }
+  },
+  "subtask_task_type": {
+    "primary": "DCF (Discounted Cash Flow)",
+    "weights": {
+      "DCF (Discounted Cash Flow)": 0.6,
+      "Non-Financial or Non-FP&A Models": 0.3,
+      "Scenario / Sensitivity Analysis": 0.1
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

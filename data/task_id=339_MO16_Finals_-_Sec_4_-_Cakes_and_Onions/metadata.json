@@ -1,0 +1,22 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "HARD",
+  "main_task_type": {
+    "primary": "3-Statements Models",
+    "weights": {
+      "3-Statements Models": 0.5,
+      "Debt & Equity Models": 0.4,
+      "FP&A Models": 0.1
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Integrated Three-statement Model",
+    "weights": {
+      "Integrated Three-statement Model": 0.5,
+      "Debt Schedule / Waterfall Modeling": 0.4,
+      "Scenario / Sensitivity Analysis": 0.1
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}

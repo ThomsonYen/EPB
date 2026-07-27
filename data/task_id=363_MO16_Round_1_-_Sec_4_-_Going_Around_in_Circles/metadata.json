@@ -1,0 +1,26 @@
+{
+  "task_source": "modeloff",
+  "difficulty type": "MEDIUM",
+  "main_task_type": {
+    "primary": "Debt & Equity Models",
+    "weights": {
+      "Debt & Equity Models": 0.4,
+      "Deal / Transaction Models": 0.3,
+      "FP&A Models": 0.2,
+      "Valuation Models": 0.1
+    }
+  },
+  "subtask_task_type": {
+    "primary": "Debt Schedule / Waterfall Modeling",
+    "weights": {
+      "Debt Schedule / Waterfall Modeling": 0.4,
+      "Scenario / Sensitivity Analysis": 0.2,
+      "DCF (Discounted Cash Flow)": 0.1,
+      "Merger Model": 0.09999999999999999,
+      "LBO (Leveraged Buyout)": 0.09999999999999999,
+      "Accretion/Dilution Analysis": 0.09999999999999999
+    }
+  },
+  "deprecated": false,
+  "deprecated_reasons": []
+}
